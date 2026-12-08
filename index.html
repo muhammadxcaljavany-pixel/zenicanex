@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZENICANEX | Service Management</title>
+<style>
+:root {
+  --bg:#080f20;
+  --panel:#111d35;
+  --panel2:#172642;
+  --blue:#287bff;
+  --cyan:#25d5e8;
+  --text:#f2f6ff;
+  --muted:#91a3c2;
+  --border:#263958;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header{
+  height:72px;
+  background:#0d1830;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 25px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:43px;height:43px;border-radius:12px;
+  display:grid;place-items:center;
+  font-weight:900;font-size:17px;
+  background:linear-gradient(135deg,#287bff,#21d5e8);
+  color:white;
+}
+.brand h2{font-size:19px;letter-spacing:1px}
+.brand small{color:var(--muted);font-size:10px}
+.account{color:var(--cyan);font-size:13px}
+.layout{display:flex;min-height:calc(100vh - 72px)}
+aside{
+  width:225px;padding:22px 13px;
+  background:#0d1830;border-right:1px solid var(--border);
+}
+.nav-title{
+  font-size:10px;color:var(--muted);
+  letter-spacing:2px;margin:10px 12px 14px;
+}
+.nav{
+  display:block;width:100%;text-align:left;
+  background:transparent;color:#aebed8;
+  border:0;padding:13px 14px;margin-bottom:6px;
+  border-radius:9px;cursor:pointer;font-size:14px;
+}
+.nav:hover,.nav.active{
+  background:#1b3762;color:white;
+}
+main{flex:1;padding:28px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+.heading{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
+  margin-bottom:25px;
+}
+.heading h1{font-size:25px}
+.heading p{color:var(--muted);font-size:13px;margin-top:7px}
+button,.btn{
+  background:var(--blue);color:white;border:0;
+  border-radius:8px;padding:11px 16px;
+  cursor:pointer;font-weight:bold;
+}
+button:hover{filter:brightness(1.15)}
+.cards{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:15px;margin-bottom:24px;
+}
+.card,.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:20px;
+}
+.card small{color:var(--muted)}
+.card h2{font-size:26px;margin-top:13px}
+.card .symbol{font-size:22px;color:var(--cyan)}
+.panel h3{font-size:16px;margin-bottom:17px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{
+  text-align:left;padding:14px 12px;
+  border-bottom:1px solid var(--border);font-size:13px;
+}
+th{color:var(--muted);font-weight:500}
+td{color:#e1eaff}
+.status{
+  display:inline-block;padding:6px 9px;border-radius:20px;
+  font-size:11px;background:#25395b;color:#b8d2ff;
+}
+.status.done{background:#123d37;color:#65e7bb}
+.status.cancel{background:#48232c;color:#ff9aa9}
+input,select,textarea{
+  width:100%;padding:12px;margin:7px 0 15px;
+  border-radius:8px;border:1px solid var(--border);
+  background:#0a1428;color:white;outline:none;
+}
+label{font-size:12px;color:#b8c9e5}
+textarea{min-height:75px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.empty{color:var(--muted);padding:20px 0;font-size:13px}
+.search{max-width:280px}
+footer{
+  text-align:center;padding:25px;color:#7185a8;
+  font-size:11px;margin-top:25px;
+}
+footer span{color:var(--cyan)}
+@media(max-width:850px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  aside{width:190px}
+}
+@media(max-width:600px){
+  header{padding:0 14px}
+  .brand h2{font-size:15px}
+  .layout{display:block}
+  aside{
+    width:100%;display:flex;overflow-x:auto;
+    padding:10px;border-right:0;border-bottom:1px solid var(--border);
+  }
+  .nav-title{display:none}
+  .nav{white-space:nowrap;width:auto;margin:0 4px;padding:11px}
+  main{padding:17px}
+  .cards{grid-template-columns:1fr 1fr;gap:9px}
+  .card{padding:14px}
+  .card h2{font-size:20px}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">ZN</div>
+    <div>
+      <h2>ZENICANEX</h2>
+      <small>SERVICE MANAGEMENT SYSTEM</small>
+    </div>
+  </div>
+  <div class="account">● SYSTEM ONLINE</div>
+</header>
+
+<div class="layout">
+<aside>
+  <div class="nav-title">MENU UTAMA</div>
+  <button class="nav active" data-page="home">⌂ &nbsp; Beranda</button>
+  <button class="nav" data-page="cashier">＋ &nbsp; Kasir</button>
+  <button class="nav" data-page="services">▤ &nbsp; Daftar Layanan</button>
+  <button class="nav" data-page="history">◷ &nbsp; Riwayat</button>
+  <button class="nav" data-page="profile">♙ &nbsp; Profil Toko</button>
+  <button class="nav" data-page="settings">⚙ &nbsp; Pengaturan</button>
+</aside>
+
+<main>
+
+<section class="page active" id="home">
+  <div class="heading">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Selamat datang di ZENICANEX Service Management.</p>
+    </div>
+    <button onclick="showPage('cashier')">＋ Buat Layanan</button>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="symbol">▤</div><small>Total Layanan</small><h2 id="total">0</h2></div>
+    <div class="card"><div class="symbol">◷</div><small>Menunggu</small><h2 id="waiting">0</h2></div>
+    <div class="card"><div class="symbol">✓</div><small>Selesai</small><h2 id="completed">0</h2></div>
+    <div class="card"><div class="symbol">Rp</div><small>Total Pendapatan</small><h2 id="income">Rp0</h2></div>
+  </div>
+
+  <div class="panel">
+    <h3>Layanan Terbaru</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pelanggan</th><th>Perangkat</th><th>Kerusakan</th><th>Biaya</th><th>Status</th></tr></thead>
+        <tbody id="recent"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="noRecent">Belum ada layanan.</p>
+  </div>
+</section>
+
+<section class="page" id="cashier">
+  <div class="heading">
+    <div><h1>Kasir</h1><p>Tambahkan data servis pelanggan.</p></div>
+  </div>
+  <div class="panel">
+    <h3>Formulir Layanan Baru</h3>
+    <form id="serviceForm">
+      <div class="form-grid">
+        <div><label>Nama Pelanggan</label><input id="customer" required placeholder="Nama pelanggan"></div>
+        <div><label>Nomor WhatsApp</label><input id="phone" placeholder="08xxxxxxxxxx"></div>
+        <div><label>Merek Perangkat</label><input id="brandInput" required placeholder="Contoh: Samsung"></div>
+        <div><label>Model Perangkat</label><input id="model" required placeholder="Contoh: Galaxy A15"></div>
+        <div><label>Jenis Kerusakan</label><input id="damage" required placeholder="Contoh: LCD rusak"></div>
+        <div><label>Biaya Servis (Rp)</label><input id="price" type="number" min="0" required placeholder="150000"></div>
+      </div>
+      <label>Catatan Tambahan</label>
+      <textarea id="notes" placeholder="Keterangan kondisi perangkat..."></textarea>
+      <button type="submit">Simpan Layanan</button>
+    </form>
+  </div>
+</section>
+
+<section class="page" id="services">
+  <div class="heading">
+    <div><h1>Daftar Layanan</h1><p>Kelola semua pekerjaan servis.</p></div>
+    <input class="search" id="searchService" placeholder="Cari pelanggan atau perangkat...">
+  </div>
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pelanggan</th><th>Perangkat</th><th>Kerusakan</th><th>Biaya</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="serviceRows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="noServices">Belum ada data layanan.</p>
+  </div>
+</section>
+
+<section class="page" id="history">
+  <div class="heading">
+    <div><h1>Riwayat Transaksi</h1><p>Catatan layanan yang pernah dibuat.</p></div>
+  </div>
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Pelanggan</th><th>Perangkat</th><th>Biaya</th><th>Status</th></tr></thead>
+        <tbody id="historyRows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="noHistory">Riwayat masih kosong.</p>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <div class="heading"><div><h1>Profil Toko</h1><p>Informasi usaha servis perangkat.</p></div></div>
+  <div class="panel">
+    <h3>Informasi Toko</h3>
+    <label>Nama Toko</label><input id="shopName" placeholder="Nama toko">
+    <label>Alamat</label><textarea id="shopAddress" placeholder="Alamat toko"></textarea>
+    <label>Nomor Kontak</label><input id="shopPhone" placeholder="Nomor telepon toko">
+    <button onclick="saveProfile()">Simpan Profil</button>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <div class="heading"><div><h1>Pengaturan</h1><p>Pengaturan aplikasi ZENICANEX.</p></div></div>
+  <div class="panel">
+    <h3>Informasi Sistem</h3>
+    <p style="color:var(--muted);line-height:2;font-size:13px">
+      Nama aplikasi: ZENICANEX<br>
+      Versi: 2.0.21.4<br>
+      Platform: Web Application<br>
+      Tampilan: Dark Blue<br>
+      Penyimpanan: Browser lokal (demo)
+    </p>
+    <br>
+    <button onclick="window.print()">Cetak Halaman</button>
+  </div>
+</section>
+
+<footer>© 2026 <span>ZENICANEX</span> — SERVICE MANAGEMENT SYSTEM</footer>
+</main>
+</div>
+
+<script>
+let services = JSON.parse(localStorage.getItem("zenicanex_services") || "[]");
+
+function money(value){
+  return "Rp" + Number(value).toLocaleString("id-ID");
+}
+
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelector(`[data-page="${id}"]`).classList.add("active");
+  render();
+}
+
+document.querySelectorAll(".nav").forEach(btn=>{
+  btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+
+document.getElementById("serviceForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const item={
+    id:Date.now(),
+    date:new Date().toLocaleDateString("id-ID"),
+    customer:document.getElementById("customer").value,
+    phone:document.getElementById("phone").value,
+    brand:document.getElementById("brandInput").value,
+    model:document.getElementById("model").value,
+    damage:document.getElementById("damage").value,
+    price:Number(document.getElementById("price").value),
+    notes:document.getElementById("notes").value,
+    status:"Menunggu"
+  };
+  services.unshift(item);
+  save();
+  e.target.reset();
+  showPage("services");
+  alert("Layanan berhasil disimpan!");
+});
+
+function save(){
+  localStorage.setItem("zenicanex_services",JSON.stringify(services));
+}
+
+function render(){
+  const total=services.length;
+  const waiting=services.filter(x=>x.status==="Menunggu"||x.status==="Dikerjakan").length;
+  const completed=services.filter(x=>x.status==="Selesai").length;
+  const income=services.filter(x=>x.status==="Selesai").reduce((a,b)=>a+b.price,0);
+
+  document.getElementById("total").textContent=total;
+  document.getElementById("waiting").textContent=waiting;
+  document.getElementById("completed").textContent=completed;
+  document.getElementById("income").textContent=money(income);
+
+  const search=(document.getElementById("searchService")?.value||"").toLowerCase();
+  const filtered=services.filter(x=>
+    (x.customer+" "+x.brand+" "+x.model+" "+x.damage).toLowerCase().includes(search)
+  );
+
+  const rows=filtered.map(x=>`
+    <tr>
+      <td>${escapeHTML(x.customer)}</td>
+      <td>${escapeHTML(x.brand)} ${escapeHTML(x.model)}</td>
+      <td>${escapeHTML(x.damage)}</td>
+      <td>${money(x.price)}</td>
+      <td>${statusHTML(x.status)}</td>
+      <td>
+        <select onchange="changeStatus(${x.id},this.value)">
+          <option ${x.status==="Menunggu"?"selected":""}>Menunggu</option>
+          <option ${x.status==="Dikerjakan"?"selected":""}>Dikerjakan</option>
+          <option ${x.status==="Selesai"?"selected":""}>Selesai</option>
+          <option ${x.status==="Dibatalkan"?"selected":""}>Dibatalkan</option>
+        </select>
+        <button onclick="printReceipt(${x.id})">Cetak</button>
+      </td>
+    </tr>`).join("");
+
+  document.getElementById("serviceRows").innerHTML=rows;
+  document.getElementById("noServices").style.display=filtered.length?"none":"block";
+
+  document.getElementById("recent").innerHTML=services.slice(0,5).map(x=>`
+    <tr><td>${escapeHTML(x.customer)}</td>
+    <td>${escapeHTML(x.brand)} ${escapeHTML(x.model)}</td>
+    <td>${escapeHTML(x.damage)}</td><td>${money(x.price)}</td>
+    <td>${statusHTML(x.status)}</td></tr>`).join("");
+  document.getElementById("noRecent").style.display=services.length?"none":"block";
+
+  document.getElementById("historyRows").innerHTML=services.map(x=>`
+    <tr><td>${x.date}</td><td>${escapeHTML(x.customer)}</td>
+    <td>${escapeHTML(x.brand)} ${escapeHTML(x.model)}</td>
+    <td>${money(x.price)}</td><td>${statusHTML(x.status)}</td></tr>`).join("");
+  document.getElementById("noHistory").style.display=services.length?"none":"block";
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function statusHTML(status){
+  const cls=status==="Selesai"?"done":status==="Dibatalkan"?"cancel":"";
+  return `<span class="status ${cls}">${status}</span>`;
+}
+
+function changeStatus(id,status){
+  const item=services.find(x=>x.id===id);
+  if(item){item.status=status;save();render();}
+}
+
+function printReceipt(id){
+  const x=services.find(s=>s.id===id);
+  if(!x)return;
+  const w=window.open("","_blank","width=420,height=650");
+  if(!w){alert("Izinkan pop-up untuk mencetak nota.");return;}
+  w.document.write(`
+    <html><head><title>Nota ZENICANEX</title>
+    <style>body{font-family:Arial;padding:25px;color:#111}
+    h2{text-align:center}hr{border:0;border-top:1px dashed #777}
+    p{margin:12px 0}</style></head><body>
+    <h2>ZENICANEX</h2><p style="text-align:center">BUKTI LAYANAN SERVIS</p>
+    <hr><p>No. Servis: ${x.id}</p><p>Tanggal: ${x.date}</p>
+    <p>Pelanggan: ${escapeHTML(x.customer)}</p>
+    <p>Perangkat: ${escapeHTML(x.brand)} ${escapeHTML(x.model)}</p>
+    <p>Kerusakan: ${escapeHTML(x.damage)}</p>
+    <p>Status: ${x.status}</p><hr>
+    <h3>Total: ${money(x.price)}</h3>
+    <p>Terima kasih telah menggunakan layanan kami.</p>
+    <script>window.onload=()=>window.print()<\/script>
+    </body></html>`);
+  w.document.close();
+}
+
+function saveProfile(){
+  const profile={
+    name:document.getElementById("shopName").value,
+    address:document.getElementById("shopAddress").value,
+    phone:document.getElementById("shopPhone").value
+  };
+  localStorage.setItem("zenicanex_profile",JSON.stringify(profile));
+  alert("Profil toko tersimpan di browser ini.");
+}
+
+function loadProfile(){
+  const p=JSON.parse(localStorage.getItem("zenicanex_profile")||"{}");
+  document.getElementById("shopName").value=p.name||"";
+  document.getElementById("shopAddress").value=p.address||"";
+  document.getElementById("shopPhone").value=p.phone||"";
+}
+
+document.getElementById("searchService").addEventListener("input",render);
+loadProfile();
+render();
+</script>
+</body>
+</html>
